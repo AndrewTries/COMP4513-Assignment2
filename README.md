@@ -6,9 +6,8 @@ This is the second assignment of COMP 4513. It is a single page application buil
 
 Vite - Vite Runtime
 
-Express - Routing
-
-Render - Hosting -
+**Render** - [API Route Hosting](https://comp4513-assignment1-4lpi.onrender.com/) <br>
+**Firebase** - [Application Hosting](https://assignment-2-4bfcd.web.app/)
 
 
 ## Running the Project
