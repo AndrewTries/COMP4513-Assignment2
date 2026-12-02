@@ -1,31 +1,26 @@
+import React from 'react'
 import { useState, useEffect } from 'react'
 
-import Gallery from './components/views/Gallery'
+import { Button } from "@/components/ui/button"
+import { TopNavigationBar } from './components/ui/top-navigation-bar'
 import PaintingFilter from './components/views/PaintingFilter'
-import Artist from './components/views/Artist'
-import Painting from './components/Types/Painting'
-
-import './App.css'
+import Galleries from './components/views/Galleries'
+import Artists from './components/views/Artists'
+import { View } from './components/types/View'
 
 function App() {
 
-  const [paintings, setPaintings] = useState<Painting[]>([]);
+  const views: View[] = [<Galleries name="Galleries" />, <PaintingFilter name="Painting Filter" />, <Artists name="Artists" />];
+  const [currentView, setCurrentView] = useState(views[0]);
 
-  useEffect(() => {
-    const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/paintings/single/12';
-    if (paintings.length <= 0) {
-      fetch(url)
-        .then(resp => resp.json())
-        .then(data => { console.log(data); setPaintings(data); })
-        .catch(err => console.error(err));
-    }
-  }, []);
+
 
   return (
-    <>
-      <p>Welcome to COMP4513 Assignment 2</p>
-      <p>{paintings ? paintings[0]?.description : 'Loading...'}</p>
-    </>
+    <div className="w-full h-full">
+      <TopNavigationBar views={views} setCurrentView={setCurrentView} />
+      <div>{currentView}</div>
+      <Button>Click me</Button>
+    </div>
   )
 }
 
