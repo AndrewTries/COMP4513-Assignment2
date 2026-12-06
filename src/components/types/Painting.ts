@@ -1,3 +1,5 @@
+import type { JSONAnnotations } from "./Color";
+
 type Painting = {
     paintingID: bigint;
     artistID: bigint;
@@ -19,7 +21,7 @@ type Painting = {
     googleLink: string | null;
     googleDescription: string | null;
     wikiLink: string | null;
-    jsonAnnotations: JSON | null;
+    jsonAnnotations: JSONAnnotations | null;
 }
 
 export default Painting;

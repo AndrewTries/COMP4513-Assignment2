@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
-import Painting from "../types/Painting";
-import { ViewProps } from "../types/View";
+import Painting from "../../types/Painting";
 
-interface PaintingFilterProps extends ViewProps {
-}
-
-const PaintingFilter = ({ id = 1, name = 'Painting Filter' }: PaintingFilterProps) => {
+export const PaintingList = () => {
 
     const [paintings, setPaintings] = useState<Painting[]>([]);
-
 
     useEffect(() => {
         const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/paintings/single/12';
@@ -22,7 +17,7 @@ const PaintingFilter = ({ id = 1, name = 'Painting Filter' }: PaintingFilterProp
 
     return (
         <div>
-            <div>{name}</div>
+            <div>{'Painting List'}</div>
             {paintings.map((painting) => (
                 <div key={painting.paintingID}>
                     <h3>{painting.title}</h3>
@@ -32,5 +27,3 @@ const PaintingFilter = ({ id = 1, name = 'Painting Filter' }: PaintingFilterProp
         </div>
     )
 }
-
-export default PaintingFilter;
