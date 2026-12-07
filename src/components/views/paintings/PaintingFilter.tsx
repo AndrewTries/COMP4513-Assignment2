@@ -72,8 +72,8 @@ export function usePaintingFilter() {
                                         >
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectGroup>
+                                        <SelectContent className="flex w-full">
+                                            <SelectGroup className="grow flex-col">
                                                 {artistNames.map((item) => (
                                                     <SelectItem key={item} value={item}>
                                                         {item}
@@ -94,8 +94,8 @@ export function usePaintingFilter() {
                                         >
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectGroup>
+                                        <SelectContent className="flex w-full">
+                                            <SelectGroup className="grow flex-col">
                                                 {galleryNames.map((item) => (
                                                     <SelectItem key={item} value={item}>
                                                         {item}
