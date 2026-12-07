@@ -84,6 +84,7 @@ const PaintingDetails = ({ name = 'Painting Details', painting }: PaintingDetail
                         <div className="mb-10 mr-2">
                             <p className="mb-1"><strong>Year of Work: </strong>{painting.yearOfWork}</p>
                             <p className="mb-1"><strong>Medium: </strong>{painting.medium}</p>
+                            <p className="mb-1"><strong>Dimensions: </strong>{`${painting?.width} x ${painting?.height}`}</p>
                             <p className="mb-1"><strong>Gallery: </strong>{gallery?.galleryName}</p>
                             <p className="mb-1"><strong>City: </strong>{gallery?.galleryCity}</p>
                             <p className="mb-1"><a className="text-blue-500 hover:underline" href={painting.museumLink || '#'} target="_blank" rel="noopener noreferrer">Museum Website</a></p>

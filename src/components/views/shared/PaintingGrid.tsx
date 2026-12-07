@@ -11,6 +11,7 @@ interface PaintingGridProps {
     paintings: Painting[];
     artistSort: boolean;
     columns: string;
+    width: string;
 }
 
 // TODO This commented out code retains the functionality of "grid-cols-${columns}" for some reason. 
@@ -21,7 +22,7 @@ interface PaintingGridProps {
 //     "3": "grid-cols-3",
 // };
 
-export const PaintingGrid = ({ name, paintings, artistSort, columns }: PaintingGridProps) => {
+export const PaintingGrid = ({ name, paintings, artistSort, columns, width }: PaintingGridProps) => {
     const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
     const { SortOrder, orderedPaintings } = SortOrderFunction({ name, paintings, artistSort });
 
@@ -40,11 +41,16 @@ export const PaintingGrid = ({ name, paintings, artistSort, columns }: PaintingG
                                     >
                                         <div className="flex flex-col gap-2 h-full justify-between ">
                                             <div className="flex h-full min-h-0 overflow-auto items-center cursor-pointer">
-                                                <GetImage painting={painting} width={"220"} />
+                                                <GetImage painting={painting} width={width} />
                                             </div>
                                             <div className="text-primary">
                                                 <a className="font-semibold cursor-pointer hover:underline">{painting?.title}</a>
                                                 <div className="font-sm">{painting?.yearOfWork}</div>
+                                                {name == "Matched" ?
+                                                    <div>
+                                                        <div className="font-sm">{painting?.medium}</div>
+                                                        <div className="font-sm">{`${painting?.width} x ${painting?.height}`}</div>
+                                                    </div> : null}
                                             </div>
                                         </div>
                                     </Button>

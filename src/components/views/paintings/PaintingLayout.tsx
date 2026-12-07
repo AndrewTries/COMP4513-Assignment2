@@ -34,8 +34,8 @@ export const PaintingLayout = ({ name = "Painting Filter" }) => {
                         <Separator className="" orientation="vertical" />
                         {
                             <div className="flex w-full flex-col">
-                                <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings ?? []} artistSort={true} columns={"3"} />
-                                <PaintingNavigation paintings={paintings} />
+                                <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings ?? []} artistSort={true} columns={"3"} width={"400"} />
+                                <div className="py-2"><PaintingNavigation paintings={paintings} /></div>
                             </div>
                         }
                     </div> :

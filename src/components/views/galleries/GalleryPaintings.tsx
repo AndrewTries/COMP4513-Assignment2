@@ -17,7 +17,7 @@ const GalleryPaintings = () => {
             .catch(err => console.error(err));
     }, [gallery.galleryId]);
 
-    return (<PaintingGrid name="Gallery" paintings={paintings ?? []} artistSort={true} columns="2" />);
+    return (<PaintingGrid name="Gallery" paintings={paintings ?? []} artistSort={true} columns="2" width={"220"} />);
 }
 
 export default GalleryPaintings;

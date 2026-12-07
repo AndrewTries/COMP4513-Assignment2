@@ -32,7 +32,7 @@ function App() {
     <div className="flex h-dvh w-full flex-col overflow-hidden">
       <TopNavigationBar views={views} />
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="min-h-0 flex-1 overflow-hidden p-2">{currentView}</div>
+        <div className="min-h-0 flex-1 overflow-hidden">{currentView}</div>
         {currentPopup && <div className="shrink-0 p-2">{currentPopup}</div>}
       </main>
     </div>
