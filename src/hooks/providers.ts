@@ -1,6 +1,6 @@
 import Artist from '@/components/types/Artist';
 import Gallery from '@/components/types/Gallery';
-import Painting from '@/components/types/Painting';
+import { Painting } from '@/components/types/Painting';
 import type { Popup } from '@/components/types/Popup';
 import { Display, View } from '@/components/types/View';
 import { create } from 'zustand'
@@ -27,7 +27,6 @@ interface AppState {
     favouriteDisplayed: Display;
     setFavouriteDisplayed: (list: Display) => void;
 
-
     galleries: Gallery[];
     setGalleries: (galleries: Gallery[]) => void;
 
@@ -53,8 +52,14 @@ interface AppState {
     isArtistFavourited: (item: Artist) => boolean;
     isPaintingFavourited: (item: Painting) => boolean;
 
+    clearFavouriteList: (type: Display) => void;
+    clearAllFavourites: () => void;
+
+    isFavouritesEmpty: boolean;
+    setFavouritesEmpty: () => void;
+
     getGallery: (galleryID: bigint) => Gallery | undefined;
-    getArtist: (artistID: bigint) => Artist | undefined;
+    getArtist: (artistId: bigint) => Artist | undefined;
 }
 
 const useAppStore = create<AppState>((set, get) => ({
@@ -101,24 +106,50 @@ const useAppStore = create<AppState>((set, get) => ({
 
     toggleFavouriteGallery: (item: Gallery) => {
         set((state) => ({ favouriteGalleries: toggle(item, state.favouriteGalleries) }));
+        get().setFavouritesEmpty();
     },
 
     toggleFavouriteArtist: (item: Artist) => {
         set((state) => ({ favouriteArtists: toggle(item, state.favouriteArtists) }));
+        get().setFavouritesEmpty();
     },
 
     toggleFavouritePainting: (item: Painting) => {
         set((state) => ({ favouritePaintings: toggle(item, state.favouritePaintings) }));
+        get().setFavouritesEmpty();
     },
 
     isGalleryFavourited: (item: Gallery) => get().favouriteGalleries.includes(item),
     isArtistFavourited: (item: Artist) => get().favouriteArtists.includes(item),
     isPaintingFavourited: (item: Painting) => get().favouritePaintings.includes(item),
 
+    clearFavouriteList: (type: Display) => {
+        if (type === Display.Gallery) {
+            return get().setFavouriteGalleries([]);
+        } else if (type === Display.Artist) {
+            return get().setFavouriteArtists([]);
+        }
+        return get().setFavouritePaintings([]);
+    },
+
+    clearAllFavourites: () => {
+        get().setFavouriteGalleries([]);
+        get().setFavouriteArtists([]);
+        get().setFavouritePaintings([])
+    },
+
+    isFavouritesEmpty: true,
+    setFavouritesEmpty: () => {
+        if (get().favouriteGalleries.length > 0 || get().favouriteArtists.length > 0 || get().favouritePaintings.length > 0) {
+            return set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = true }));
+        }
+        set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = false }));
+    },
+
     getGallery: (galleryID: bigint) => get().galleries.find((g) => g.galleryId == galleryID),
-    getArtist: (artistID: bigint) => get().artists.find((a) => {
+    getArtist: (artistId: bigint) => get().artists.find((a) => {
         console.log("hello");
-        a.artistID == artistID;
+        a.artistId == artistId;
 
     }),
 

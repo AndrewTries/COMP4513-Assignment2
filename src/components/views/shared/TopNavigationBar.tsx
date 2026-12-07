@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import useAppStore from "@/hooks/providers";
 import Favourites from "@/components/dialogs/Favourites";
 import AboutUs from "@/components/dialogs/AboutUs";
+import { href, Link } from "react-router";
+import logo from "@/assets/paintbrush.png";
 
 const TopNavigationBar = (props: { views: View[] }) => {
     const currentView = useAppStore((state) => state.currentView);
@@ -19,7 +21,7 @@ const TopNavigationBar = (props: { views: View[] }) => {
                 <NavigationMenuItem className="w-1/18 flex justify-center h-full items-center">
                     <Avatar className="h-5/7 w-auto aspect-[4/3] group/logo">
                         <div className="relative inline-block">
-                            <AvatarImage src="src/assets/paintbrush.png" alt="Logo" />
+                            <AvatarImage src={logo} alt="Logo" />
                             <span className="base-hover -translate-x-1/4 group-hover/logo:opacity-100">I made this!</span>
                         </div>
                         <AvatarFallback>Logo</AvatarFallback>
@@ -37,12 +39,17 @@ const TopNavigationBar = (props: { views: View[] }) => {
 
 function ViewNav({ views }: { views: View[] }) {
     const setCurrentView = useAppStore((state) => state.setCurrentView);
+    const currentView = useAppStore((state) => state.currentView);
     return <NavigationMenuList >
         {views.map((view, index) =>
             <NavigationMenuItem className="group/view" key={index}>
                 <div className="relative inline-block">
-                    <Button className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`} onClick={() => setCurrentView(view)}>
-                        {view.props.name}
+                    <Button className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}
+                        onClick={() => setCurrentView(view)}
+                        style={{ textDecoration: `${currentView?.props.name === view.props.name ? 'underline' : ''}` }}>
+                        <Link to={href(`/${view.props.name?.toLowerCase()}`)}>
+                            {view.props.name}
+                        </Link>
                     </Button>
                     <span className={`base-hover -translate-x-1/2 group-hover/view:opacity-100`}>{
                         `Browse ${view.props.name}`}

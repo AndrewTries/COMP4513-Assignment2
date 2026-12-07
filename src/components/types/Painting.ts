@@ -2,7 +2,7 @@ import type { JSONAnnotations } from "./Color";
 
 type Painting = {
     paintingID: bigint;
-    artistID: bigint;
+    artistId: bigint;
     galleryID: bigint;
     imageFileName: bigint;
     title: string;
@@ -24,4 +24,10 @@ type Painting = {
     jsonAnnotations: JSONAnnotations | null;
 }
 
-export default Painting;
+type FullPainting = {
+    painting: Painting;
+    galleryName: string;
+    artistName: string;
+}
+
+export type { Painting, FullPainting };

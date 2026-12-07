@@ -1,5 +1,5 @@
 type Artist = {
-    artistID: bigint;
+    artistId: bigint;
     firstName: string | null;
     lastName: string | null;
     nationality: string | null;

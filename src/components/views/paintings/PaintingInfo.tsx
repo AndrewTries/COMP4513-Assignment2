@@ -1,5 +1,5 @@
 import PaintingDetails from "@/components/dialogs/PaintingDetails";
-import Painting from "@/components/types/Painting";
+import { Painting } from "@/components/types/Painting";
 import { Button } from "@/components/ui/button";
 import useAppStore from "@/hooks/providers";
 import { StarIcon } from "lucide-react";

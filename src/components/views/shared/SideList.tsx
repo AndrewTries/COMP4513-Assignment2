@@ -13,7 +13,7 @@ export const AppSideBar = (listType: Display) => {
             {itemList.map((item) => {
                 const key = "galleryName" in item
                     ? item.galleryId
-                    : item.artistID;
+                    : item.artistId;
                 const itemName = "galleryName" in item
                     ? item.galleryName
                     : `${item.firstName} ${item.lastName}`;

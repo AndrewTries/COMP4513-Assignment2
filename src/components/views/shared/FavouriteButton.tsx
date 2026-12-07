@@ -1,6 +1,6 @@
 import Artist from "@/components/types/Artist"
 import Gallery from "@/components/types/Gallery"
-import Painting from "@/components/types/Painting"
+import { Painting } from "@/components/types/Painting"
 import { Button } from "@/components/ui/button"
 import { StarIcon } from "lucide-react"
 
