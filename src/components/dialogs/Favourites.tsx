@@ -15,7 +15,6 @@ import { Button } from "../ui/button";
 import { Display } from "../types/View";
 import { FavouriteButton } from "../views/shared/FavouriteButton";
 import { Separator } from "../ui/separator";
-import { useState } from "react";
 
 const Favourites = ({ name = 'Favourites' }) => {
     const setFavouriteDisplayed = useAppStore((state) => state.setFavouriteDisplayed);
@@ -26,20 +25,17 @@ const Favourites = ({ name = 'Favourites' }) => {
     const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
     const toggleShowPopup = useAppStore((state) => state.toggleShowPopup);
 
-    // const [displayedFavourites, setFavouriteDisplayed] = useState<Display>();
-
     return (
         <Dialog>
             <DialogTrigger render={
                 <Button disabled={!isFavouritesEmpty} className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>Favourites</Button>
             } />
             <span className={`base-hover -translate-x-1/2 group-hover/favourite:opacity-100`}>View your favourites</span>
-            <DialogContent className="grid h-1/2 min-h-0 w-[50vw] grid-rows-[auto_minmax(0,1fr)_auto] max-w-none aspect-auto px-[10vw]">
+            <DialogContent className="grid h-1/2 min-h-0 w-[50vw] grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-y-auto">
                 <DialogHeader className="flex items-center">
                     <DialogTitle>{name}</DialogTitle>
                     <DialogDescription>
                         View and change your favourites here.
-                        {/* Click save when you're done. */}
                     </DialogDescription>
                     <div>
                         <ButtonGroup>
@@ -66,13 +62,6 @@ const Favourites = ({ name = 'Favourites' }) => {
 
         </Dialog>
     )
-}
-
-function Dial() {
-    return (<DialogDescription>
-        View and change your favourites here.
-        {/* Click save when you're done. */}
-    </DialogDescription>)
 }
 
 function GalleryList() {
@@ -127,10 +116,13 @@ function PaintingList() {
         <div className="w-full">
             {favouritePaintings.map((painting) => {
                 return (
-                    <div className="flex flex-row justify-between">
-                        <div key={painting.paintingID}>
-                            {painting.title}</div>
-                        <FavouriteButton item={painting} toggleFavourite={toggleFavouritePainting} isFavourited={favouritePaintings.includes(painting)} tooltipPlacement="left" />
+                    <div>
+                        <div className="flex flex-row justify-between">
+                            <div key={painting.paintingID}>
+                                {painting.title}</div>
+                            <FavouriteButton item={painting} toggleFavourite={toggleFavouritePainting} isFavourited={favouritePaintings.includes(painting)} tooltipPlacement="left" />
+                        </div>
+                        <Separator className="my-2" />
                     </div>
                 )
             })}
