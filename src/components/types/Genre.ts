@@ -1,7 +1,7 @@
 type Genre = {
-    genreID: bigint;
+    genreId: bigint;
     genreName: string | null;
-    eraID: bigint | null;
+    eraId: bigint | null;
     googleDescription: string | null;
     wikiLink: string | null;
 }

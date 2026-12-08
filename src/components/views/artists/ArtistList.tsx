@@ -16,7 +16,7 @@ export const ArtistList = () => {
                         <div key={artist.artistId} className="flex w-full">
                             <Button key={artist.artistId} className="cursor-pointer justify-start w-full flex bg-text-primary text-red hover:bg-gray-100" onClick={() => setArtist(artist)}>
                                 <Link to={href(`/artists/${artist.artistId}`)}>
-                                    {`${artist.firstName} ${artist.lastName}`}
+                                    {artist.fullName}
                                 </Link>
                             </Button>
                         </div>

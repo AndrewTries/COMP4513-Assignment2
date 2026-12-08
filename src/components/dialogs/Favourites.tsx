@@ -22,8 +22,6 @@ const Favourites = ({ name = 'Favourites' }) => {
     const isFavouritesEmpty = useAppStore((state) => state.isFavouritesEmpty);
     const clearFavouriteList = useAppStore((state) => state.clearFavouriteList);
     const clearAllFavourites = useAppStore((state) => state.clearAllFavourites);
-    const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
-    const toggleShowPopup = useAppStore((state) => state.toggleShowPopup);
 
     return (
         <Dialog>
@@ -72,9 +70,9 @@ function GalleryList() {
         <div className="w-full">
             {favouriteGalleries.map((gallery) => {
                 return (
-                    <div >
+                    <div key={gallery.galleryId}>
                         <div className="flex flex-row justify-between">
-                            <div key={gallery.galleryId}>
+                            <div>
                                 {gallery.galleryName}
                             </div>
                             <FavouriteButton item={gallery} toggleFavourite={toggleFavouriteGallery} isFavourited={favouriteGalleries.includes(gallery)} tooltipPlacement="left" />
@@ -94,10 +92,10 @@ function ArtistList() {
         <div className="w-full">
             {favouriteArtists.map((artist) => {
                 return (
-                    <div>
+                    <div key={artist.artistId}>
                         <div className="flex flex-row justify-between">
-                            <div key={artist.artistId}>
-                                {`${artist.firstName} ${artist.lastName}`}
+                            <div>
+                                {artist.fullName}
                             </div>
                             <FavouriteButton item={artist} toggleFavourite={toggleFavouriteArtist} isFavourited={favouriteArtists.includes(artist)} tooltipPlacement="left" />
                         </div>
@@ -116,9 +114,9 @@ function PaintingList() {
         <div className="w-full">
             {favouritePaintings.map((painting) => {
                 return (
-                    <div>
+                    <div key={painting.paintingId}>
                         <div className="flex flex-row justify-between">
-                            <div key={painting.paintingID}>
+                            <div>
                                 {painting.title}</div>
                             <FavouriteButton item={painting} toggleFavourite={toggleFavouritePainting} isFavourited={favouritePaintings.includes(painting)} tooltipPlacement="left" />
                         </div>

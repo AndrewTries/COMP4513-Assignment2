@@ -1,10 +1,5 @@
-import Artist from "@/components/types/Artist";
-import { Button } from "@/components/ui/button";
 import useAppStore from "@/hooks/providers";
-import { AxeIcon, StarIcon } from "lucide-react";
-import { useState } from "react";
 import { FavouriteButton } from "../shared/FavouriteButton";
-import { useParams } from "react-router";
 import GetImage from "../shared/GetImage";
 
 const ArtistInfo = () => {
@@ -19,7 +14,7 @@ const ArtistInfo = () => {
                 <GetImage artist={artist} width={"400"} />
                 <div>
                     <div className="flex items-center gap-4 mb-2">
-                        <h2 className="text-xl font-bold">{artist.firstName + " " + artist.lastName}</h2>
+                        <h2 className="text-xl font-bold">{artist.fullName}</h2>
                         <FavouriteButton item={artist} toggleFavourite={toggleFavouriteArtist} isFavourited={isArtistFavourited} />
                     </div>
                     <p className="mb-1"><strong>Nationality:</strong> {artist.nationality}</p>
@@ -29,10 +24,6 @@ const ArtistInfo = () => {
                     <p className="mb-1"><strong>About:</strong> {artist.details}</p>
 
                 </div>
-
-            </div>
-            <div>
-
             </div>
         </div>
     )

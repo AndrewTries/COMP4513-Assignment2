@@ -1,12 +1,16 @@
+import Artist from "./Artist";
 import type { JSONAnnotations } from "./Color";
+import Gallery from "./Gallery";
 
 type Painting = {
-    paintingID: bigint;
+    paintingId: bigint;
     artistId: bigint;
-    galleryID: bigint;
+    artists: Artist;
+    galleryId: bigint;
+    galleries: Gallery;
     imageFileName: bigint;
     title: string;
-    shapeID: bigint;
+    shapeId: bigint;
     museumLink: string | null;
     accessionNumber: string | null;
     copyrightText: string | null;
@@ -24,10 +28,9 @@ type Painting = {
     jsonAnnotations: JSONAnnotations | null;
 }
 
-type FullPainting = {
-    painting: Painting;
+type PaintingX = Painting & {
     galleryName: string;
     artistName: string;
 }
 
-export type { Painting, FullPainting };
+export type { Painting, PaintingX };

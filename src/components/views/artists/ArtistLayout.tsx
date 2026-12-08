@@ -5,6 +5,7 @@ import useAppStore from "@/hooks/providers";
 import { LoaderCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import ArtistPaintings from "./ArtistPaintings";
+import Artist from "@/components/types/Artist";
 
 const Artists = ({ name = "Artists" }) => {
     const artists = useAppStore((state) => state.artists);
@@ -16,7 +17,10 @@ const Artists = ({ name = "Artists" }) => {
         if (artists.length <= 0) {
             fetch(url)
                 .then(resp => resp.json())
-                .then(data => setArtists(data))
+                .then((data: Artist[]) => {
+                    const newData = data.map((art: Artist) => ({ ...art, fullName: `${art.firstName ?? ""} ${art.lastName ?? ""}`.trim() } as Artist))
+                    setArtists(newData);
+                })
                 .catch(err => console.error(err));
         }
     }, [artists.length, setArtists]);
@@ -42,7 +46,7 @@ const Artists = ({ name = "Artists" }) => {
                                     </div>
                                 </div> :
                                 <div className="basis-5/6 flex h-full w-full items-center justify-center">
-                                    <div className="">Select artist to see more</div>
+                                    <div className="">Select an artist to see more</div>
                                 </div>
                         }
                     </div> :

@@ -5,7 +5,6 @@ interface GetImageProps {
     painting?: Painting;
     artist?: Artist;
     width: string;
-
 }
 
 const GetImage = ({ painting, artist, width }: GetImageProps) => {

@@ -8,8 +8,6 @@ import { JSONAnnotations } from "../types/Color";
 import { useEffect, useState } from "react";
 import { FavouriteButton } from "../views/shared/FavouriteButton";
 import useAppStore from "@/hooks/providers";
-import Gallery from "../types/Gallery";
-import Artist from "../types/Artist";
 import { Painting } from "../types/Painting";
 import GetImage from "../views/shared/GetImage";
 
@@ -21,27 +19,9 @@ interface PaintingDetailsProps {
 
 const PaintingDetails = ({ name = 'Painting Details', painting }: PaintingDetailsProps) => {
     const [paintingColors, setPaintingColors] = useState<JSONAnnotations>();
-    const [gallery, setGallery] = useState<Gallery>();
-    const [artist, setArtist] = useState<Artist>();
     const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
     const toggleFavouritePainting = useAppStore((state) => state.toggleFavouritePainting);
     const isPaintingFavourited = useAppStore((state) => state.isPaintingFavourited(painting));
-
-    useEffect(() => {
-        const url = `https://comp4513-assignment1-4lpi.onrender.com/api/galleries/${painting.galleryID}`;
-        fetch(url)
-            .then(resp => resp.json())
-            .then((data: Gallery[]) => setGallery(data[0]))
-            .catch(err => console.error(err));
-    }, [painting.galleryID]);
-
-    useEffect(() => {
-        const url = `https://comp4513-assignment1-4lpi.onrender.com/api/artists/${painting.artistId}`;
-        fetch(url)
-            .then(resp => resp.json())
-            .then((data: Artist[]) => setArtist(data[0]))
-            .catch(err => console.error(err));
-    }, [painting.artistId]);
 
     useEffect(() => {
         if (painting.jsonAnnotations != null) {
@@ -78,15 +58,15 @@ const PaintingDetails = ({ name = 'Painting Details', painting }: PaintingDetail
                                 <h2 className="text-xl font-bold">{painting.title}</h2>
                                 <FavouriteButton item={painting} toggleFavourite={toggleFavouritePainting} isFavourited={isPaintingFavourited} tooltipPlacement="left" />
                             </div>
-                            <p className="mb-1"><strong>{artist?.firstName ? artist?.firstName + " " + artist?.lastName : artist?.lastName}</strong></p>
+                            <p className="mb-1"><strong>{painting.artists.fullName}</strong></p>
 
                         </div>
                         <div className="mb-10 mr-2">
                             <p className="mb-1"><strong>Year of Work: </strong>{painting.yearOfWork}</p>
                             <p className="mb-1"><strong>Medium: </strong>{painting.medium}</p>
                             <p className="mb-1"><strong>Dimensions: </strong>{`${painting?.width} x ${painting?.height}`}</p>
-                            <p className="mb-1"><strong>Gallery: </strong>{gallery?.galleryName}</p>
-                            <p className="mb-1"><strong>City: </strong>{gallery?.galleryCity}</p>
+                            <p className="mb-1"><strong>Gallery: </strong>{painting?.galleries.galleryName}</p>
+                            <p className="mb-1"><strong>City: </strong>{painting?.galleries.galleryCity}</p>
                             <p className="mb-1"><a className="text-blue-500 hover:underline" href={painting.museumLink || '#'} target="_blank" rel="noopener noreferrer">Museum Website</a></p>
                             <p className="mb-4 text-justify">{painting.description}</p>
                             <p className="mb-1 italic">{painting.copyrightText}</p>

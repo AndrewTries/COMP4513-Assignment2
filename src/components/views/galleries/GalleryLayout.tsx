@@ -18,9 +18,9 @@ const GalleryLayout = ({ name = "Galleries" }) => {
         const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/galleries';
         fetch(url)
             .then(resp => resp.json())
-            .then(data => { console.log(data); setGalleries(data); galleries = data as Gallery[] })
+            .then(data => { setGalleries(data); galleries = data as Gallery[] })
             .catch(err => console.error(err));
-    }, [galleries.length, setGalleries]);
+    }, [galleries.length, setGalleries, galleries]);
 
     return (
         <div className="h-full min-h-0">
@@ -43,7 +43,7 @@ const GalleryLayout = ({ name = "Galleries" }) => {
                                     </div>
                                 </div> :
                                 <div className="basis-5/6 flex h-full w-full items-center justify-center">
-                                    <div className="">Select gallery to see more</div>
+                                    <div className="">Select a gallery to see more</div>
                                 </div>
                         }
                     </div> :

@@ -7,32 +7,45 @@ import { useState } from "react";
 import { Painting } from "@/components/types/Painting";
 
 type FilterResult = {
-    title: string;
-    artist: string;
-    gallery: string;
-    minYear: string;
-    maxYear: string;
+    title?: string;
+    artist?: string;
+    gallery?: string;
+    minYear?: string;
+    maxYear?: string;
 }
-export function usePaintingFilter() {
-    const galleries = useAppStore((state) => state.galleries);
-    const artists = useAppStore((state) => state.artists);
-    const paintings = useAppStore((state) => state.paintings);
 
-    const artistNames = artists.map((a) => `${a.firstName} ${a.lastName}`);
-    const galleryNames = galleries.map((g) => `${g.galleryName}`);
+export function usePaintingFilter() {
+    const paintings = useAppStore((state) => state.paintings);
+    const [gallery, setGallery] = useState<string | null>(null);
+    const [artist, setArtist] = useState<string | null>(null);
+
+    const artistNames = Array.from(new Set(paintings.map((p) => p.artists.fullName)));
+    const galleryNames = Array.from(new Set(paintings.map((p) => p.galleries.galleryName)));
+
+    const handleClear = () => {
+        setArtist(null);
+        setGallery(null);
+        setFilteredPaintings(paintings);
+    }
 
     const [filteredPaintings, setFilteredPaintings] = useState<Painting[]>();
 
     async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-        const data = Object.fromEntries(formData.entries()) as FilterResult;
-        console.log(data.title);
-        setFilteredPaintings(paintings.filter((painting) => {
-            painting.title.toLowerCase().includes(data.title.toLowerCase());
-            painting.yearOfWork ?? 0 >= Number(data.minYear);
-            painting.yearOfWork ?? 0 <= Number(data.maxYear);
+        for (const [key, value] of Array.from(formData.entries())) {
+            if (typeof value === 'string' && value.trim() === "") formData.delete(key);
+        }
 
+        const data = Object.fromEntries(formData.entries()) as FilterResult;
+
+        setFilteredPaintings(paintings.filter((painting) => {
+            if (data.title && !painting.title.toLowerCase().includes(data.title?.toLowerCase())) return false;
+            if (data.artist && painting.artists.fullName?.toString() !== data.artist) return false;
+            if (data.gallery && painting.galleries.galleryName?.toString() !== data.gallery) return false;
+            if (data.minYear && !(Number(painting.yearOfWork) >= Number(data.minYear))) return false;
+            if (data.maxYear && !(Number(painting.yearOfWork) <= Number(data.maxYear))) return false;
+            return true;
         }));
     }
 
@@ -54,7 +67,6 @@ export function usePaintingFilter() {
                                     name="title"
                                     id="title"
                                     placeholder="Starry Night"
-                                // required
                                 />
                                 <FieldDescription>
                                     Match for paintings containing character string
@@ -65,7 +77,7 @@ export function usePaintingFilter() {
                                     <FieldLabel htmlFor="artist">
                                         Artist
                                     </FieldLabel>
-                                    <Select items={artistNames.map((name) => ({ label: name, value: name }))}>
+                                    <Select name="artist" value={artist} onValueChange={setArtist} items={artistNames.map((name) => ({ label: name, value: name }))}>
                                         <SelectTrigger
                                             id="artist"
                                             name="artist"
@@ -87,7 +99,7 @@ export function usePaintingFilter() {
                                     <FieldLabel htmlFor="gallery">
                                         Gallery
                                     </FieldLabel>
-                                    <Select items={galleryNames.map((name) => ({ label: name, value: name }))}>
+                                    <Select name="gallery" value={gallery} onValueChange={setGallery} items={galleryNames.map((name) => ({ label: name, value: name }))}>
                                         <SelectTrigger
                                             id="gallery"
                                             name="gallery"
@@ -122,7 +134,6 @@ export function usePaintingFilter() {
                                         name="minYear"
                                         type="number"
                                         placeholder="1245"
-                                    // required
                                     />
                                 </Field>
                                 <Field>
@@ -134,7 +145,6 @@ export function usePaintingFilter() {
                                         name="maxYear"
                                         type="number"
                                         placeholder="1831"
-                                    // required
                                     />
                                 </Field>
                             </div>
@@ -145,8 +155,8 @@ export function usePaintingFilter() {
                     </FieldSet>
                     <Field orientation="horizontal">
                         <Button type="submit">Submit</Button>
-                        <Button variant="outline" type="button">
-                            Cancel
+                        <Button variant="outline" type="reset" onClick={handleClear}>
+                            Clear
                         </Button>
                     </Field>
                 </FieldGroup>

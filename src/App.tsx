@@ -1,13 +1,6 @@
 import GalleryLayout from './components/views/galleries/GalleryLayout'
 import ArtistLayout from './components/views/artists/ArtistLayout'
 import { Display, View } from './components/types/View'
-import { Popup } from './components/types/Popup'
-import AboutUs from './components/dialogs/AboutUs'
-import Favourites from './components/dialogs/Favourites'
-import PaintingDetails from './components/dialogs/PaintingDetails'
-import Gallery from './components/types/Gallery'
-import Artist from './components/types/Artist'
-import { Painting } from './components/types/Painting'
 import { PaintingLayout } from './components/views/paintings/PaintingLayout'
 import { TopNavigationBar } from './components/views/shared/TopNavigationBar'
 import useAppStore from './hooks/providers'
@@ -15,14 +8,9 @@ import useAppStore from './hooks/providers'
 function App() {
 
   const views: View[] = [
-    <GalleryLayout name={Display.Gallery} />,
-    <ArtistLayout name={Display.Artist} />,
-    <PaintingLayout name={Display.Painting} />,
-  ];
-
-  const popups: Popup[] = [
-    <Favourites name="Favourites" />,
-    <AboutUs name="About Us" />
+    <GalleryLayout key={Display.Gallery} name={Display.Gallery} />,
+    <ArtistLayout key={Display.Artist} name={Display.Artist} />,
+    <PaintingLayout key={Display.Artist} name={Display.Painting} />,
   ];
 
   const currentView = useAppStore((state) => state.currentView) ?? views[0];

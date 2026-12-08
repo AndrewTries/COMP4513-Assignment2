@@ -58,8 +58,7 @@ interface AppState {
     isFavouritesEmpty: boolean;
     setFavouritesEmpty: () => void;
 
-    getGallery: (galleryID: bigint) => Gallery | undefined;
-    getArtist: (artistId: bigint) => Artist | undefined;
+    getGallery: (galleryId: bigint) => Gallery | undefined;
 }
 
 const useAppStore = create<AppState>((set, get) => ({
@@ -146,13 +145,7 @@ const useAppStore = create<AppState>((set, get) => ({
         set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = false }));
     },
 
-    getGallery: (galleryID: bigint) => get().galleries.find((g) => g.galleryId == galleryID),
-    getArtist: (artistId: bigint) => get().artists.find((a) => {
-        console.log("hello");
-        a.artistId == artistId;
-
-    }),
-
+    getGallery: (galleryId: bigint) => get().galleries.find((g) => g.galleryId == galleryId),
 }));
 
 function toggle<T>(item: T, items: T[]) {

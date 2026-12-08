@@ -2,6 +2,7 @@ type Artist = {
     artistId: bigint;
     firstName: string | null;
     lastName: string | null;
+    fullName: `${Artist['firstName']} ${Artist['lastName']}` | null;
     nationality: string | null;
     gender: string | null;
     yearOfBirth: bigint | null;

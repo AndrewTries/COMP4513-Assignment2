@@ -8,9 +8,9 @@ type Gallery = {
     latitude: number | null;
     longitude: number | null;
     galleryWebSite: string | null;
-    flickrPlaceID: string | null;
-    yahooWoeID: bigint | null;
-    googlePlaceID: string | null;
+    flickrPlaceId: string | null;
+    yahooWoeId: bigint | null;
+    googlePlaceId: string | null;
 }
 
 export default Gallery;

@@ -7,8 +7,6 @@ import ArtistLayout from "@/components/views/artists/ArtistLayout";
 import { ArtistList } from "@/components/views/artists/ArtistList";
 import ArtistInfo from "@/components/views/artists/ArtistInfo";
 import { PaintingLayout } from "@/components/views/paintings/PaintingLayout";
-import { PaintingInfo } from "@/components/views/paintings/PaintingInfo";
-// import PaintingFilter from "@/components/views/paintings/PaintingFilter";
 
 
 export const AppRoutes = () => {
@@ -26,8 +24,6 @@ export const AppRoutes = () => {
                 </Route>
 
                 <Route path="paintings" element={<PaintingLayout />}>
-                    {/* <Route index element={<PaintingFilter />} />
-                    <Route path=":id" element={<PaintingInfo />} /> */}
                 </Route>
             </Route>
         </Routes>

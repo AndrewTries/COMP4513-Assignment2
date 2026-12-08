@@ -1,5 +1,5 @@
 type Shape = {
-    shapeID: bigint;
+    shapeId: bigint;
     shapeName: string | null;
 }
 

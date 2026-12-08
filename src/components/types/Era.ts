@@ -1,5 +1,5 @@
 type Era = {
-    eraID: bigint;
+    eraId: bigint;
     eraName: string | null;
     eraYears: bigint | null;
 }

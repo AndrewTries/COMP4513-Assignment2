@@ -7,15 +7,20 @@ interface SortOrderProps {
     name: string;
     paintings: Painting[];
     artistSort: boolean;
+    sortByTitle: boolean;
 }
 
-export function SortOrderFunction({ name, paintings, artistSort }: SortOrderProps) {
-    const [sortOrder, setSortOrder] = useState<"title" | "year" | "artist">("title");
+export function SortOrderFunction({ name, paintings, artistSort, sortByTitle }: SortOrderProps) {
+    const [sortOrder, setSortOrder] = useState<"title" | "year" | "artist">(sortByTitle ? "title" : "year");
+
     const orderedPaintings = useMemo(() => {
         const sortedPaintings = [...paintings];
 
         if (sortOrder === "title") {
-            return sortedPaintings.sort((a, b) => b.title.localeCompare(a.title));
+            return sortedPaintings.sort((a, b) => a.title.localeCompare(b.title));
+        }
+        if (sortOrder === "artist") {
+            return sortedPaintings.sort((a, b) => (a.artists?.fullName ?? '').localeCompare(b.artists.fullName ?? ''));
         }
         if (sortOrder === "year") {
             return sortedPaintings.sort((a, b) =>

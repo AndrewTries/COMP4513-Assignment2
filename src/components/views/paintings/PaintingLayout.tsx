@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Painting } from "../../types/Painting";
 import useAppStore from "@/hooks/providers";
-import { PaintingInfo } from "./PaintingInfo";
 import { LoaderCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { PaintingGrid } from "../shared/PaintingGrid";
-import { PaintingNavigation } from "./PaintingNavigation";
 import { usePaintingFilter } from "./PaintingFilter";
+import { FetchPaintings } from "../shared/FetchPaintings";
 
 export const PaintingLayout = ({ name = "Painting Filter" }) => {
     const paintings = useAppStore((state) => state.paintings);
@@ -18,10 +17,14 @@ export const PaintingLayout = ({ name = "Painting Filter" }) => {
         if (paintings.length <= 0) {
             fetch(url)
                 .then(resp => resp.json())
-                .then(data => { console.log(data); setPaintings(data); })
+                .then((data: Painting[]) => {
+                    const newData = FetchPaintings(data);
+                    setPaintings(newData);
+                })
                 .catch(err => console.error(err));
         }
-    }, []);
+    }, [paintings.length, setPaintings]);
+
 
     return (
         <div className="h-full min-h-0">
@@ -32,12 +35,7 @@ export const PaintingLayout = ({ name = "Painting Filter" }) => {
                             {PaintingFilter}
                         </div>
                         <Separator className="" orientation="vertical" />
-                        {
-                            <div className="flex w-full flex-col">
-                                <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings ?? []} artistSort={true} columns={"3"} width={"400"} />
-                                <div className="py-2"><PaintingNavigation paintings={paintings} /></div>
-                            </div>
-                        }
+                        <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings ?? []} artistSort={true} sortByTitle={false} columnCount={3} width={"400"} />
                     </div> :
                     <div className="flex h-full items-center justify-center">
                         <LoaderCircle className="h-20 w-20 animate-spin" />
