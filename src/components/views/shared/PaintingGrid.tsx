@@ -6,7 +6,7 @@ import useAppStore from "@/hooks/providers";
 import { Button } from "@/components/ui/button";
 import { SortOrderFunction } from "./SortOrder";
 import { usePaintingNavigation } from "../paintings/PaintingNavigation";
-import { Separator } from "@/components/ui/separator";
+import { LoaderCircle } from "lucide-react";
 
 interface PaintingGridProps {
     name: string;
@@ -33,9 +33,9 @@ export const PaintingGrid = ({ name, paintings, artistSort, sortByTitle, columnC
     return (
         <div className="flex w-full flex-col">
             <ScrollArea className='flex h-full w-full min-h-0 items-start'>
-                <div className="flex flex-col gap-6 items-center p-4">
+                <div className="flex flex-col gap-6 items-center p-4 h-full">
                     {SortOrder}
-                    <div>
+                    {paintingGroup.length != 0 ? <div>
                         <div className={`grid w-full gap-4 grid-cols-${columnCount}`}>
                             {paintingGroup?.map((painting) => {
                                 return (
@@ -63,7 +63,9 @@ export const PaintingGrid = ({ name, paintings, artistSort, sortByTitle, columnC
                                 )
                             })}
                         </div>
-                    </div>
+                    </div> : <div className="flex h-full w-full items-center justify-center">
+                        <LoaderCircle className="h-20 w-20 animate-spin" />
+                    </div>}
                 </div>
             </ScrollArea>
             <div className="py-2">{name == "Matched" ? PaintingNavigation : null}</div>

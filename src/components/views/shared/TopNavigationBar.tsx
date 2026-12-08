@@ -16,7 +16,7 @@ import logo from "@/assets/paintbrush.png";
 const TopNavigationBar = (props: { views: View[] }) => {
     const currentView = useAppStore((state) => state.currentView);
     return (
-        <NavigationMenu className="sticky top-0 w-full max-w-none max-h-16 h-16 shrink-0 bg-primary text-primary-foreground">
+        <NavigationMenu className="sticky top-0 w-full max-w-none max-h-16 h-16 shrink-0 bg-primary text-primary-foreground z-50">
             <NavigationMenuList className="w-full h-full justify-between flex">
                 <NavigationMenuItem className="w-1/18 flex justify-center h-full items-center">
                     <Avatar className="h-5/7 w-auto aspect-[4/3] group/logo">

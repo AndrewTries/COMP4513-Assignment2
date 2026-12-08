@@ -15,6 +15,9 @@ import { Button } from "../ui/button";
 import { Display } from "../types/View";
 import { FavouriteButton } from "../views/shared/FavouriteButton";
 import { Separator } from "../ui/separator";
+import Gallery from "../types/Gallery";
+import Artist from "../types/Artist";
+import { Painting } from "../types/Painting";
 
 const Favourites = ({ name = 'Favourites' }) => {
     const setFavouriteDisplayed = useAppStore((state) => state.setFavouriteDisplayed);
@@ -46,7 +49,7 @@ const Favourites = ({ name = 'Favourites' }) => {
                 <div className="flex min-h-0 justify-center items-start">
                     <ScrollArea className='h-full min-h-0 w-1/2'>
                         <div className="p-4 flex justify-center items-center h-full w-full">
-                            <FavouriteList />
+                            <FavouriteSwitch />
                         </div>
                     </ScrollArea>
                 </div>
@@ -62,71 +65,7 @@ const Favourites = ({ name = 'Favourites' }) => {
     )
 }
 
-function GalleryList() {
-    const favouriteGalleries = useAppStore((state) => state.favouriteGalleries);
-    const toggleFavouriteGallery = useAppStore((state) => state.toggleFavouriteGallery);
-
-    return favouriteGalleries.length == 0 ? <div className="flex justify-center">You have not favourited any Galleries</div> :
-        <div className="w-full">
-            {favouriteGalleries.map((gallery) => {
-                return (
-                    <div key={gallery.galleryId}>
-                        <div className="flex flex-row justify-between">
-                            <div>
-                                {gallery.galleryName}
-                            </div>
-                            <FavouriteButton item={gallery} toggleFavourite={toggleFavouriteGallery} isFavourited={favouriteGalleries.includes(gallery)} tooltipPlacement="left" />
-                        </div>
-                        <Separator className="my-2" />
-                    </div>
-                )
-            })}
-        </div>
-}
-
-function ArtistList() {
-    const favouriteArtists = useAppStore((state) => state.favouriteArtists);
-    const toggleFavouriteArtist = useAppStore((state) => state.toggleFavouriteArtist);
-
-    return favouriteArtists.length == 0 ? <div className="flex justify-center">You have not favourited any Artists</div> :
-        <div className="w-full">
-            {favouriteArtists.map((artist) => {
-                return (
-                    <div key={artist.artistId}>
-                        <div className="flex flex-row justify-between">
-                            <div>
-                                {artist.fullName}
-                            </div>
-                            <FavouriteButton item={artist} toggleFavourite={toggleFavouriteArtist} isFavourited={favouriteArtists.includes(artist)} tooltipPlacement="left" />
-                        </div>
-                        <Separator className="my-2" />
-                    </div>
-                )
-            })}
-        </div>
-}
-
-function PaintingList() {
-    const favouritePaintings = useAppStore((state) => state.favouritePaintings);
-    const toggleFavouritePainting = useAppStore((state) => state.toggleFavouritePainting);
-
-    return favouritePaintings.length == 0 ? <div className="flex justify-center">You have not favourited any Paintings</div> :
-        <div className="w-full">
-            {favouritePaintings.map((painting) => {
-                return (
-                    <div key={painting.paintingId}>
-                        <div className="flex flex-row justify-between">
-                            <div>
-                                {painting.title}</div>
-                            <FavouriteButton item={painting} toggleFavourite={toggleFavouritePainting} isFavourited={favouritePaintings.includes(painting)} tooltipPlacement="left" />
-                        </div>
-                        <Separator className="my-2" />
-                    </div>
-                )
-            })}
-        </div>
-}
-function FavouriteList() {
+function FavouriteSwitch() {
     const favouriteDisplayed = useAppStore((state) => state.favouriteDisplayed);
     switch (favouriteDisplayed) {
         case Display.Gallery:
@@ -136,6 +75,53 @@ function FavouriteList() {
         default:
             return <PaintingList />;
     }
+}
+
+interface FavouriteListProps<T extends Gallery | Artist | Painting> {
+    name: string;
+    favouriteList: T[];
+    toggleFavourite: (item: T) => void
+}
+
+function FavouriteList<T extends Gallery | Artist | Painting>({ name, favouriteList, toggleFavourite }: FavouriteListProps<T>) {
+    const favourites = favouriteList;
+    return favouriteList.length == 0 ? <div className="flex justify-center">You have not favourited any {name}</div> :
+        <div className="w-full">
+            {favouriteList.map((item) => {
+                const key = "galleryName" in item ? item.galleryId : "artistId" in item ? item.artistId : (item as Painting).paintingId;
+                const label = "galleryName" in item ? item.galleryName : "fullName" in item ? item.fullName : (item as Painting).title;
+                return (
+                    <div key={key}>
+                        <div className="flex flex-row justify-between">
+                            <div>
+                                {label}
+                            </div>
+                            <FavouriteButton item={item} toggleFavourite={toggleFavourite} isFavourited={favourites.includes(item)} tooltipPlacement="left" />
+                        </div>
+                        <Separator className="my-2" />
+                    </div>
+                )
+            })}
+        </div>
+}
+
+function GalleryList() {
+    const favouriteGalleries = useAppStore((state) => state.favouriteGalleries);
+    const toggleFavouriteGallery = useAppStore((state) => state.toggleFavouriteGallery);
+    return <FavouriteList name={'galleries'} favouriteList={favouriteGalleries} toggleFavourite={toggleFavouriteGallery} />
+}
+
+function ArtistList() {
+    const favouriteArtists = useAppStore((state) => state.favouriteArtists);
+    const toggleFavouriteArtist = useAppStore((state) => state.toggleFavouriteArtist);
+    return <FavouriteList name={'galleries'} favouriteList={favouriteArtists} toggleFavourite={toggleFavouriteArtist} />
+}
+
+function PaintingList() {
+    const favouritePaintings = useAppStore((state) => state.favouritePaintings);
+    const toggleFavouritePainting = useAppStore((state) => state.toggleFavouritePainting);
+    return <FavouriteList name={'galleries'} favouriteList={favouritePaintings} toggleFavourite={toggleFavouritePainting} />
+
 }
 
 export default Favourites;
