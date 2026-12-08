@@ -124,25 +124,28 @@ const useAppStore = create<AppState>((set, get) => ({
 
     clearFavouriteList: (type: Display) => {
         if (type === Display.Gallery) {
-            return get().setFavouriteGalleries([]);
+            get().setFavouriteGalleries([]);
         } else if (type === Display.Artist) {
-            return get().setFavouriteArtists([]);
+            get().setFavouriteArtists([]);
+        } else {
+            get().setFavouritePaintings([]);
         }
-        return get().setFavouritePaintings([]);
+        get().setFavouritesEmpty();
     },
 
     clearAllFavourites: () => {
         get().setFavouriteGalleries([]);
         get().setFavouriteArtists([]);
-        get().setFavouritePaintings([])
+        get().setFavouritePaintings([]);
+        get().setFavouritesEmpty();
     },
 
     isFavouritesEmpty: true,
     setFavouritesEmpty: () => {
         if (get().favouriteGalleries.length > 0 || get().favouriteArtists.length > 0 || get().favouritePaintings.length > 0) {
-            return set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = true }));
+            return set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = false }));
         }
-        set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = false }));
+        set((state) => ({ isFavouritesEmpty: state.isFavouritesEmpty = true }));
     },
 
     getGallery: (galleryId: bigint) => get().galleries.find((g) => g.galleryId == galleryId),

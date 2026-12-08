@@ -29,7 +29,7 @@ const Favourites = ({ name = 'Favourites' }) => {
     return (
         <Dialog>
             <DialogTrigger render={
-                <Button disabled={!isFavouritesEmpty} className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>Favourites</Button>
+                <Button disabled={isFavouritesEmpty} className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>Favourites</Button>
             } />
             <span className={`base-hover -translate-x-1/2 group-hover/favourite:opacity-100`}>View your favourites</span>
             <DialogContent className="grid h-1/2 min-h-0 w-[50vw] grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-y-auto">
