@@ -9,18 +9,21 @@ import { Separator } from "@/components/ui/separator";
 import GalleryPaintings from "./GalleryPaintings";
 
 
+// Main landing page for the gallery view.
 const GalleryLayout = ({ name = "Galleries" }) => {
-    var galleries = useAppStore((state) => state.galleries);
+    const galleries = useAppStore((state) => state.galleries);
     const setGalleries = useAppStore((state) => state.setGalleries);
     const gallery = useAppStore((state) => state.gallery);
 
+    // Retrieves all galleries and sets them in state management
     useEffect(() => {
+        if (galleries.length > 0) return;
         const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/galleries';
         fetch(url)
             .then(resp => resp.json())
-            .then(data => { setGalleries(data); galleries = data as Gallery[] })
+            .then((data: Gallery[]) => setGalleries(data))
             .catch(err => console.error(err));
-    }, [galleries.length, setGalleries, galleries]);
+    }, [galleries.length, setGalleries]);
 
     return (
         <div className="h-full min-h-0">

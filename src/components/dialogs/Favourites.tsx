@@ -18,8 +18,12 @@ import { Separator } from "../ui/separator";
 import Gallery from "../types/Gallery";
 import Artist from "../types/Artist";
 import { Painting } from "../types/Painting";
+import { IPopupProps } from "../types/Popup";
 
-const Favourites = ({ name = 'Favourites' }) => {
+interface FavouriteProps extends IPopupProps { }
+
+// Favourite dialog. Displays all favourite lists and allows use to clear lists. Disabled if no favourites are present.
+const Favourites = ({ name = 'Favourites' }: FavouriteProps) => {
     const setFavouriteDisplayed = useAppStore((state) => state.setFavouriteDisplayed);
     const favouriteDisplayed = useAppStore((state) => state.favouriteDisplayed);
     const isFavouritesEmpty = useAppStore((state) => state.isFavouritesEmpty);
@@ -29,7 +33,8 @@ const Favourites = ({ name = 'Favourites' }) => {
     return (
         <Dialog>
             <DialogTrigger render={
-                <Button disabled={isFavouritesEmpty} className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>Favourites</Button>
+                // Dialog is disabled until any of the favourite lists have an item. Re-disables if no list have a favourite.
+                <Button disabled={isFavouritesEmpty} className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>{name}</Button>
             } />
             <span className={`base-hover -translate-x-1/2 group-hover/favourite:opacity-100`}>View your favourites</span>
             <DialogContent className="grid h-1/2 min-h-0 w-[50vw] grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-y-auto">
@@ -39,6 +44,7 @@ const Favourites = ({ name = 'Favourites' }) => {
                         View and change your favourites here.
                     </DialogDescription>
                     <div>
+                        {/* Button set that switches which list is being shown */}
                         <ButtonGroup>
                             <Button variant="outline" className={favouriteDisplayed === Display.Gallery ? "bg-gray-200" : ""} onClick={() => setFavouriteDisplayed(Display.Gallery)}>Galleries</Button>
                             <Button variant="outline" className={favouriteDisplayed === Display.Artist ? "bg-gray-200" : ""} onClick={() => setFavouriteDisplayed(Display.Artist)}>Artists</Button>
@@ -55,12 +61,13 @@ const Favourites = ({ name = 'Favourites' }) => {
                 </div>
                 <DialogFooter>
                     <div className="flex flex-row justify-center items-center w-full">
+                        {/* Clears all favourite lists and disables favourite nav button */}
                         <Button onClick={() => clearAllFavourites()}>Clear All</Button>
+                        {/* Clears favourite list for current list on screen */}
                         <Button onClick={() => clearFavouriteList(favouriteDisplayed)}>Clear {favouriteDisplayed}</Button>
                     </div>
                 </DialogFooter>
             </DialogContent>
-
         </Dialog>
     )
 }
@@ -77,12 +84,14 @@ function FavouriteSwitch() {
     }
 }
 
+// Generic interface for favourite listing to reduce code duplication
 interface FavouriteListProps<T extends Gallery | Artist | Painting> {
     name: string;
     favouriteList: T[];
     toggleFavourite: (item: T) => void
 }
 
+// Create favourite lists
 function FavouriteList<T extends Gallery | Artist | Painting>({ name, favouriteList, toggleFavourite }: FavouriteListProps<T>) {
     const favourites = favouriteList;
     return favouriteList.length == 0 ? <div className="flex justify-center">You have not favourited any {name}</div> :
@@ -114,13 +123,13 @@ function GalleryList() {
 function ArtistList() {
     const favouriteArtists = useAppStore((state) => state.favouriteArtists);
     const toggleFavouriteArtist = useAppStore((state) => state.toggleFavouriteArtist);
-    return <FavouriteList name={'galleries'} favouriteList={favouriteArtists} toggleFavourite={toggleFavouriteArtist} />
+    return <FavouriteList name={'artists'} favouriteList={favouriteArtists} toggleFavourite={toggleFavouriteArtist} />
 }
 
 function PaintingList() {
     const favouritePaintings = useAppStore((state) => state.favouritePaintings);
     const toggleFavouritePainting = useAppStore((state) => state.toggleFavouritePainting);
-    return <FavouriteList name={'galleries'} favouriteList={favouritePaintings} toggleFavourite={toggleFavouritePainting} />
+    return <FavouriteList name={'paintings'} favouriteList={favouritePaintings} toggleFavourite={toggleFavouritePainting} />
 
 }
 

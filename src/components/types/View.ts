@@ -1,3 +1,4 @@
+// Interface for Views
 interface IViewProps {
     id?: number;
     name?: string | null;
@@ -7,6 +8,7 @@ interface IViewProps {
 
 type View = React.ReactElement<IViewProps>;
 
+// Enum for main views to make comparisons easier
 export enum Display {
     Gallery = "Galleries",
     Artist = "Artists",

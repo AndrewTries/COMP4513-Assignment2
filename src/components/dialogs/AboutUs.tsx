@@ -6,6 +6,7 @@ import { Separator } from "../ui/separator";
 
 interface AboutUsProps extends IPopupProps { }
 
+// List of project tools I used.
 const tools = [
     "GitHub",
     "VS Code",
@@ -21,18 +22,17 @@ const tools = [
     "Zustand",
 ];
 
+// Dialog explaining the project and the tools I used to build it.
+// Generative AI assisted with the styling on this card. 
 const AboutUs = ({ name = "About Us" }: AboutUsProps) => {
     return (
         <Dialog>
             <DialogTrigger
                 render={
-                    <Button
-                        className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}
-                    >
+                    <Button className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}>
                         {name}
                     </Button>
-                }
-            />
+                } />
             <DialogContent className="grid max-h-[85vh] max-w-[calc(100%-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-2xl">
                 <DialogHeader className="border-b px-6 py-5">
                     <DialogTitle className="text-xl">{name}</DialogTitle>
@@ -41,7 +41,6 @@ const AboutUs = ({ name = "About Us" }: AboutUsProps) => {
                         users can find galleries, artists, and paintings, manage favourites, and filter paintings.
                     </DialogDescription>
                 </DialogHeader>
-
                 <div className="grid gap-6 px-6 py-6 sm:grid-cols-[180px_minmax(0,1fr)]">
                     <section>
                         <h2 className="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
@@ -62,24 +61,19 @@ const AboutUs = ({ name = "About Us" }: AboutUsProps) => {
                             </div>
                         </dl>
                     </section>
-
                     <Separator className="sm:hidden" />
-
                     <section>
                         <h2 className="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
                             Technology
                         </h2>
+                        {/* List of tools used */}
                         <div className="flex flex-wrap gap-2">
                             {tools.map((tool) => (
-                                <span
-                                    key={tool}
-                                    className="rounded-md border bg-muted/40 px-2.5 py-1.5 text-sm"
-                                >
+                                <span key={tool} className="rounded-md border bg-muted/40 px-2.5 py-1.5 text-sm">
                                     {tool}
                                 </span>
                             ))}
                         </div>
-
                         <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
                             <div className="rounded-lg border p-3">
                                 <dt className="font-medium">Frontend</dt>
@@ -92,14 +86,12 @@ const AboutUs = ({ name = "About Us" }: AboutUsProps) => {
                         </dl>
                     </section>
                 </div>
-
+                {/* Link to the github repository */}
                 <DialogFooter className="-mx-0 -mb-0 flex-row justify-end">
-                    <a
-                        className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted"
+                    <a className="inline-flex h-8 items-center rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-colors hover:bg-muted"
                         href="https://github.com/AndrewTries/COMP4513-Assignment2"
                         target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                        rel="noopener noreferrer">
                         View Code Repository on GitHub
                     </a>
                 </DialogFooter>

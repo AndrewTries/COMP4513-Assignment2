@@ -14,12 +14,15 @@ interface PaintingNavigationProps {
     paintings: Painting[];
     columnCount: number;
 }
+
+// Navigation of given list and displays page routing buttons.
 export function usePaintingNavigation({ paintings, columnCount }: PaintingNavigationProps) {
     const rowCount = 6;
     const itemsPerPage = rowCount * columnCount;
     const [page, setPage] = useState<number>(1);
     const pageCount = Math.ceil(paintings.length / itemsPerPage);
     const currentPage = Math.min(page, pageCount);
+    // returns the list subset based on the current page and how many items are per page.
     const paintingGroup = paintings.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
     useEffect(() => {
@@ -56,7 +59,7 @@ export function usePaintingNavigation({ paintings, columnCount }: PaintingNaviga
                     {page + 1 <= pageCount ? <PaginationItem>
                         <PaginationLink href="#" onClick={() => { setPage(pageCount) }}>{pageCount}</PaginationLink>
                     </PaginationItem> : null}
-                    {page + 1 < pageCount ? <PaginationItem>
+                    {page < pageCount ? <PaginationItem>
                         <PaginationNext href="#" onClick={() => { setPage(page + 1) }} />
                     </PaginationItem> : null}
                 </PaginationContent>

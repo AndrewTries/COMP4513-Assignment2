@@ -10,9 +10,11 @@ interface SortOrderProps {
     sortByTitle: boolean;
 }
 
+// Element for sorting paintings by the given sort type and returns the matching sort dropdown.
 export function SortOrderFunction({ name, paintings, artistSort, sortByTitle }: SortOrderProps) {
     const [sortOrder, setSortOrder] = useState<"title" | "year" | "artist">(sortByTitle ? "title" : "year");
 
+    // used useMemo instead of useState because it prevents repeated filtering of the list during renders
     const orderedPaintings = useMemo(() => {
         const sortedPaintings = [...paintings];
 

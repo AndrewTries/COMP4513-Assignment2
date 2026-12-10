@@ -9,6 +9,9 @@ import ArtistInfo from "@/components/views/artists/ArtistInfo";
 import { PaintingLayout } from "@/components/views/paintings/PaintingLayout";
 
 
+// Defines routes for the three main application views.
+// Uses React Router and updates the URL. Only uses the declaritive version. 
+// I would have used the framework version but did not add react router until late into the project so refactering was not ideal
 export const AppRoutes = () => {
     return (
         <Routes>

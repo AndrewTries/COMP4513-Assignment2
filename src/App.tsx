@@ -5,6 +5,7 @@ import { PaintingLayout } from './components/views/paintings/PaintingLayout'
 import { TopNavigationBar } from './components/views/shared/TopNavigationBar'
 import useAppStore from './hooks/providers'
 
+// Renders the navigation bar and the active main view.
 function App() {
 
   const views: View[] = [

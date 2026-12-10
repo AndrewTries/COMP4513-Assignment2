@@ -25,6 +25,7 @@ interface PaintingGridProps {
 //     "3": "grid-cols-3",
 // };
 
+// Displays a sorted grid of painting cards.
 export const PaintingGrid = ({ name, paintings, artistSort, sortByTitle, columnCount, width }: PaintingGridProps) => {
     const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
     const { SortOrder, orderedPaintings } = SortOrderFunction({ name, paintings, artistSort, sortByTitle });

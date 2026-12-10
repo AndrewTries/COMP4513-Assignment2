@@ -7,11 +7,13 @@ import { Separator } from "@/components/ui/separator";
 import ArtistPaintings from "./ArtistPaintings";
 import Artist from "@/components/types/Artist";
 
+// Main landing page for the artist View.
 const Artists = ({ name = "Artists" }) => {
     const artists = useAppStore((state) => state.artists);
     const setArtists = useAppStore((state) => state.setArtists);
     const artist = useAppStore((state) => state.artist);
 
+    // Load artists once for the artist list.
     useEffect(() => {
         const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/artists';
         if (artists.length <= 0) {

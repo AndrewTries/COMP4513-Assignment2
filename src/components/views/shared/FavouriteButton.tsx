@@ -10,6 +10,8 @@ interface FavouriteButtonProps<T extends Gallery | Artist | Painting> {
     isFavourited: boolean;
     tooltipPlacement?: "below" | "left";
 };
+
+// Reusable star button for adding or removing an item from favourites.
 export const FavouriteButton = <T extends Gallery | Artist | Painting>({ item, toggleFavourite, isFavourited, tooltipPlacement = "below" }: FavouriteButtonProps<T>) => {
     const tooltipPosition = tooltipPlacement === "left"
         ? "right-full top-1/2 mr-2 -translate-y-1/2"

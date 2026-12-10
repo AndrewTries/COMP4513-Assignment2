@@ -2,11 +2,13 @@ import useAppStore from "@/hooks/providers";
 import { FavouriteButton } from "../shared/FavouriteButton";
 import GetImage from "../shared/GetImage";
 
+// Displays details for the selected artist.
 const ArtistInfo = () => {
     const artist = useAppStore((state) => state.artist);
-    if (!artist) return;
     const toggleFavouriteArtist = useAppStore((state) => state.toggleFavouriteArtist);
-    const isArtistFavourited = useAppStore((state) => state.isArtistFavourited(artist!));
+    const isArtistFavourited = useAppStore((state) => artist ? state.isArtistFavourited(artist) : false);
+
+    if (!artist) return null;
 
     return (
         <div className="h-full min-h-0 overflow-auto">

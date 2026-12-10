@@ -9,6 +9,7 @@ interface GetImageProps {
 
 const GetImage = ({ painting, artist, width }: GetImageProps) => {
 
+    // Images use the painting filename or artist ID depending on the selected item.
     const imageType = painting ? 'paintings' : 'artists';
     var imgFilename = artist?.artistId.toString();
     if (painting) {

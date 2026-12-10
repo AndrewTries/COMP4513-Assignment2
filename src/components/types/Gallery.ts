@@ -1,3 +1,4 @@
+// Gallery object defined by supabase columns
 type Gallery = {
     galleryId: bigint;
     galleryName: string | null;

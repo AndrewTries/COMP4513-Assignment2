@@ -7,18 +7,20 @@ import { PaintingGrid } from "../shared/PaintingGrid";
 import { usePaintingFilter } from "./PaintingFilter";
 import { FetchPaintings } from "../shared/FetchPaintings";
 
+// Loads paintings and combines the filter with the matching painting grid.
 export const PaintingLayout = ({ name = "Painting Filter" }) => {
     const paintings = useAppStore((state) => state.paintings);
     const setPaintings = useAppStore((state) => state.setPaintings);
     const { PaintingFilter, filteredPaintings } = usePaintingFilter();
 
+    // Retrieves and sets paintings. API includes the artist and gallery fields for the painting aswell. 
     useEffect(() => {
         const url = 'https://comp4513-assignment1-4lpi.onrender.com/api/paintings/sort/year/limit/0';
         if (paintings.length <= 0) {
             fetch(url)
                 .then(resp => resp.json())
-                .then((data: Painting[]) => {
-                    const newData = FetchPaintings(data);
+                .then(async (data: Painting[]) => {
+                    const newData = await FetchPaintings(data);
                     setPaintings(newData);
                 })
                 .catch(err => console.error(err));
@@ -35,7 +37,13 @@ export const PaintingLayout = ({ name = "Painting Filter" }) => {
                             {PaintingFilter}
                         </div>
                         <Separator className="" orientation="vertical" />
-                        <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings ?? []} artistSort={true} sortByTitle={false} columnCount={3} width={"400"} />
+                        {filteredPaintings !== undefined && filteredPaintings.length === 0 ? (
+                            <div className="flex h-full w-full items-center justify-center">
+                                No paintings found for filter selection.
+                            </div>
+                        ) : (
+                            <PaintingGrid name="Matched" paintings={filteredPaintings ?? paintings} artistSort={true} sortByTitle={false} columnCount={3} width={"400"} />
+                        )}
                     </div> :
                     <div className="flex h-full items-center justify-center">
                         <LoaderCircle className="h-20 w-20 animate-spin" />

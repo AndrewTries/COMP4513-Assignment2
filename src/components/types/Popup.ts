@@ -1,3 +1,5 @@
+// Interface for Popups (Dialogs)
+
 interface IPopupProps {
     id?: number;
     name?: string | null;

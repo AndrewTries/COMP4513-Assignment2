@@ -1,6 +1,7 @@
+// Genre object defined by supabase columns
 type Genre = {
     genreId: bigint;
-    genreName: string | null;
+    genreName: string;
     eraId: bigint | null;
     googleDescription: string | null;
     wikiLink: string | null;

@@ -37,6 +37,7 @@ const TopNavigationBar = (props: { views: View[] }) => {
     );
 }
 
+// Renders the main view and popup navigation controls.
 function ViewNav({ views }: { views: View[] }) {
     const setCurrentView = useAppStore((state) => state.setCurrentView);
     const currentView = useAppStore((state) => state.currentView);
@@ -44,7 +45,7 @@ function ViewNav({ views }: { views: View[] }) {
         {views.map((view, index) =>
             <NavigationMenuItem className="group/view" key={index}>
                 <div className="relative inline-block">
-                    <Button className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary`}
+                    <Button className={`${navigationMenuTriggerStyle()} w-full justify-center hover:text-primary hover:cursor-pointer`}
                         onClick={() => setCurrentView(view)}
                         style={{ textDecoration: `${currentView?.props.name === view.props.name ? 'underline' : ''}` }}>
                         <Link to={href(`/${view.props.name?.toLowerCase()}`)}>

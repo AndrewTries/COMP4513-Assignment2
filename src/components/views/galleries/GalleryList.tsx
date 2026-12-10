@@ -3,6 +3,7 @@ import { ScrollArea } from "../../ui/scroll-area";
 import useAppStore from "@/hooks/providers";
 import { href, Link } from "react-router";
 
+// Displays all galleries and updates the selected gallery.
 export const GalleryList = () => {
     const galleries = useAppStore((state) => state.galleries);
     const setGallery = useAppStore((state) => state.setGallery);

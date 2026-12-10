@@ -3,11 +3,13 @@ import useAppStore from "@/hooks/providers";
 import { FavouriteButton } from '../shared/FavouriteButton';
 
 
+// Displays details and a map for the selected gallery.
 const GalleryInfo = () => {
     const gallery = useAppStore((state) => state.gallery);
-    if (!gallery) return;
     const toggleFavouriteGallery = useAppStore((state) => state.toggleFavouriteGallery);
-    const isGalleryFavourited = useAppStore((state) => state.isGalleryFavourited(gallery));
+    const isGalleryFavourited = useAppStore((state) => gallery ? state.isGalleryFavourited(gallery) : false);
+
+    if (!gallery) return null;
 
     return (
         <div className="h-full min-h-0 overflow-auto">
@@ -21,6 +23,7 @@ const GalleryInfo = () => {
                 <p className="mb-1"><strong>Address:</strong> {gallery.galleryAddress}</p>
                 <p className="mb-1"><strong>Country:</strong> {gallery.galleryCountry}</p>
                 <p className="mb-1"><strong>Website:</strong> <a className="text-blue-500 hover:underline" href={gallery.galleryWebSite || '#'} target="_blank" rel="noopener noreferrer">Visit Website</a></p>
+                {/* Map obtained from React Leaflet */}
                 <MapContainer className="h-80 w-200" center={[gallery.latitude as number, gallery.longitude as number]} zoom={13} scrollWheelZoom={true}>
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

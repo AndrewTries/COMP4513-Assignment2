@@ -3,6 +3,7 @@ import { ScrollArea } from "../../ui/scroll-area";
 import useAppStore from "@/hooks/providers";
 import { href, Link } from "react-router";
 
+// Displays all artists and updates the selected artist.
 export const ArtistList = () => {
     const artists = useAppStore((state) => state.artists);
     const setArtist = useAppStore((state) => state.setArtist);

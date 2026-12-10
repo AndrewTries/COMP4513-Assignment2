@@ -5,6 +5,10 @@ import type { Popup } from '@/components/types/Popup';
 import { Display, View } from '@/components/types/View';
 import { create } from 'zustand'
 
+/* I decided to use Zustand for state providing because the native state management system via prop passing is tedious. 
+I am used to Flutter Riverpod (Mobile development) which allows for state providing in a similar way to Zustand. */
+
+// interface of all state providers. I was considering different files but this simplified things.
 interface AppState {
     currentView: View | null;
     setCurrentView: (view: View) => void;
@@ -61,6 +65,7 @@ interface AppState {
     getGallery: (galleryId: bigint) => Gallery | undefined;
 }
 
+// State management for all global state providers. Set lets you set state, get retrieve
 const useAppStore = create<AppState>((set, get) => ({
     currentView: null,
     setCurrentView: (currentView: View) => set({ currentView }),
@@ -151,6 +156,8 @@ const useAppStore = create<AppState>((set, get) => ({
     getGallery: (galleryId: bigint) => get().galleries.find((g) => g.galleryId == galleryId),
 }));
 
+// Generic function for checking if an item is included in an array, removing if it is, and adding it if not
+// Uesd for favourite lists. 
 function toggle<T>(item: T, items: T[]) {
     return items.includes(item) ?
         items.filter((i) => i !== item) :

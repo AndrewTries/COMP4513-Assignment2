@@ -10,13 +10,15 @@ import { FavouriteButton } from "../views/shared/FavouriteButton";
 import useAppStore from "@/hooks/providers";
 import { Painting } from "../types/Painting";
 import GetImage from "../views/shared/GetImage";
+import { IPopupProps } from "../types/Popup";
 
 
-interface PaintingDetailsProps {
+interface PaintingDetailsProps extends IPopupProps {
     name?: string;
     painting: Painting;
 }
 
+// Dialog which displays detailed painting information and the dominant painting colors.
 const PaintingDetails = ({ name = 'Painting Details', painting }: PaintingDetailsProps) => {
     const [paintingColors, setPaintingColors] = useState<JSONAnnotations>();
     const setCurrentPopup = useAppStore((state) => state.setCurrentPopup);
