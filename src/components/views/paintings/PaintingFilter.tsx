@@ -35,6 +35,7 @@ export function usePaintingFilter() {
     const handleClear = () => {
         setArtist(null);
         setGallery(null);
+        setGenre(null);
         setFilteredPaintings(paintings);
     }
 
